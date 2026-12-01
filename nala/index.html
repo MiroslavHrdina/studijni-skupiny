@@ -140,6 +140,45 @@
   .xmas-star{position:absolute;top:10px;right:14px;font-size:1.6rem;line-height:1;color:#e8b83a;
     filter:drop-shadow(0 0 6px rgba(232,184,58,.6))}
   @media (prefers-reduced-motion: reduce){.snow{display:none}.xmas-lights li{animation:none}}
+  /* --- XMAS 2: velkolepější --- */
+  body{position:relative;overflow-x:hidden}
+  header{position:relative}
+  .card{position:relative}
+  .card::before{content:"";position:absolute;left:10px;right:10px;top:-9px;height:14px;pointer-events:none;
+    background:radial-gradient(circle at 50% 100%,#fff 62%,transparent 64%) 0 0/24px 14px repeat-x;
+    filter:drop-shadow(0 1px 1px rgba(0,0,0,.12))}
+  .hatted{position:relative;display:inline-block}
+  .hat{position:absolute;left:-14px;top:-24px;width:40px;transform:rotate(-18deg);transform-origin:bottom center;
+    animation:wobble 3s ease-in-out infinite}
+  @keyframes wobble{0%,100%{transform:rotate(-18deg)}50%{transform:rotate(-8deg)}}
+  .tree{position:absolute;bottom:18px;width:78px}
+  .tree.l{left:0}.tree.r{right:0;transform:scaleX(-1)}
+  .tree .orn{animation:blink2 1.6s ease-in-out infinite}
+  .tree .orn:nth-of-type(2n){animation-delay:.5s}.tree .orn:nth-of-type(3n){animation-delay:1s}
+  @keyframes blink2{0%,100%{opacity:1}50%{opacity:.3}}
+  .tree .topstar{transform-origin:39px 10px;animation:spin 6s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media(max-width:600px){.tree{width:48px;bottom:auto;top:30px}}
+  .sky{position:absolute;left:0;right:0;top:0;height:170px;overflow:hidden;pointer-events:none;z-index:2}
+  .sleigh{position:absolute;top:6px;left:0;width:250px;animation:fly 22s linear infinite;animation-delay:3s;transform:translateX(-260px)}
+  @keyframes fly{0%{transform:translate(-260px,60px) rotate(-6deg)}
+    25%{transform:translate(25vw,10px) rotate(-3deg)}50%{transform:translate(55vw,40px) rotate(2deg)}
+    70%{transform:translate(105vw,0) rotate(-4deg)}100%{transform:translate(105vw,0)}}
+  .sleigh .legs{animation:gallop .35s ease-in-out infinite alternate;transform-origin:190px 60px}
+  @keyframes gallop{to{transform:rotate(6deg)}}
+  .countdown{margin:10px 0 2px;font-weight:600;color:#b5413a}
+  .countdown b{font-family:Georgia,serif;font-size:1.5rem}
+  .snowbtn{pointer-events:auto;cursor:pointer;border:1.5px dashed #4f7ea0;background:transparent;color:#4f7ea0;
+    font:600 .85rem/1 inherit;font-family:inherit;padding:6px 12px;border-radius:99px;margin-top:8px}
+  .snowbtn:hover{background:rgba(79,126,160,.1)}
+  .xmas-star{cursor:pointer;pointer-events:auto;transition:transform .2s}
+  .xmas-star:hover{transform:scale(1.3) rotate(20deg)}
+  .burst{position:fixed;z-index:50;pointer-events:none;font-size:20px;animation:burst 1.3s ease-out forwards}
+  @keyframes burst{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+  .drift{display:block;width:100%;height:110px;margin-top:-40px;position:relative;z-index:1}
+  .snowman .arm{animation:wave 1.4s ease-in-out infinite;transform-origin:60px 58px}
+  @keyframes wave{50%{transform:rotate(-22deg)}}
+  @media (prefers-reduced-motion: reduce){.sleigh,.hat,.tree .topstar,.snowman .arm,.tree .orn{animation:none}.sleigh{display:none}}
   /* ===== konec vánoční výzdoby ===== */
   footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted);text-align:center}
 </style>
@@ -147,13 +186,67 @@
 <body>
 <!-- XMAS: sníh – po svátcích smazat -->
 <div class="snow" aria-hidden="true"><i style="left:42%;font-size:12px;animation-duration:18s;animation-delay:-20s;opacity:0.4">❄</i><i style="left:10%;font-size:18px;animation-duration:13s;animation-delay:-11s;opacity:0.7">❄</i><i style="left:8%;font-size:18px;animation-duration:15s;animation-delay:-1s;opacity:0.4">❄</i><i style="left:56%;font-size:16px;animation-duration:13s;animation-delay:-7s;opacity:0.4">❄</i><i style="left:71%;font-size:16px;animation-duration:12s;animation-delay:-18s;opacity:0.4">❄</i><i style="left:29%;font-size:18px;animation-duration:12s;animation-delay:-18s;opacity:0.7">❄</i><i style="left:51%;font-size:10px;animation-duration:15s;animation-delay:-1s;opacity:0.7">❄</i><i style="left:18%;font-size:14px;animation-duration:18s;animation-delay:-4s;opacity:0.7">❄</i><i style="left:16%;font-size:18px;animation-duration:16s;animation-delay:-17s;opacity:0.7">❄</i><i style="left:24%;font-size:10px;animation-duration:21s;animation-delay:-18s;opacity:0.7">❄</i><i style="left:25%;font-size:14px;animation-duration:13s;animation-delay:-17s;opacity:0.7">❄</i><i style="left:9%;font-size:18px;animation-duration:12s;animation-delay:-19s;opacity:0.4">❄</i><i style="left:64%;font-size:18px;animation-duration:18s;animation-delay:-24s;opacity:0.55">❄</i><i style="left:60%;font-size:18px;animation-duration:26s;animation-delay:-14s;opacity:0.55">❄</i><i style="left:39%;font-size:12px;animation-duration:24s;animation-delay:-5s;opacity:0.7">❄</i><i style="left:32%;font-size:10px;animation-duration:21s;animation-delay:-9s;opacity:0.7">❄</i><i style="left:64%;font-size:14px;animation-duration:23s;animation-delay:-14s;opacity:0.55">❄</i><i style="left:78%;font-size:10px;animation-duration:13s;animation-delay:-16s;opacity:0.55">❄</i></div>
+<!-- XMAS: létající jakové spřežení -->
+<div class="sky" aria-hidden="true"><svg class="sleigh" viewBox="0 -14 260 104" aria-hidden="true">
+ <!-- saně -->
+ <path d="M10 30 h60 q10 0 12 14 l2 16 h-70 q-8 0 -8 -10 z" fill="#b5413a"/>
+ <path d="M4 70 h80 q12 0 14 -10" stroke="#e8b83a" stroke-width="4" fill="none" stroke-linecap="round"/>
+ <line x1="22" y1="60" x2="22" y2="70" stroke="#e8b83a" stroke-width="3"/><line x1="66" y1="60" x2="66" y2="70" stroke="#e8b83a" stroke-width="3"/>
+ <rect x="18" y="14" width="20" height="18" fill="#4f9a62"/><rect x="26" y="14" width="4" height="18" fill="#e8b83a"/>
+ <!-- Buddha v saních žehná -->
+ <circle cx="52" cy="8" r="19" fill="#f3c955" opacity=".35"/>
+ <circle cx="52" cy="8" r="13" fill="#f3c955" opacity=".5"/>
+ <path d="M36 32 q2 -18 16 -18 q14 0 16 18 z" fill="#c7801f"/>
+ <path d="M44 16 q8 6 16 -2 l4 18 h-10 z" fill="#a85f14"/>
+ <path d="M62 22 l8 -10" stroke="#c7801f" stroke-width="6" stroke-linecap="round"/>
+ <ellipse cx="71" cy="9" rx="3.2" ry="4.5" fill="#e9c38a"/>
+ <circle cx="52" cy="6" r="8" fill="#e9c38a"/>
+ <path d="M44 5 q8 -10 16 0 q-8 -3 -16 0" fill="#2b3f6b"/>
+ <circle cx="52" cy="-3" r="3.5" fill="#2b3f6b"/>
+ <ellipse cx="44.5" cy="8" rx="1.5" ry="3" fill="#e9c38a"/><ellipse cx="59.5" cy="8" rx="1.5" ry="3" fill="#e9c38a"/>
+ <path d="M48.5 6.5 q1.5 1 3 0 M52.5 6.5 q1.5 1 3 0" stroke="#5a3d22" stroke-width=".9" fill="none"/>
+ <path d="M50 10 q2 1.5 4 0" stroke="#a0566d" stroke-width=".9" fill="none"/>
+ <circle cx="52" cy="3.5" r=".8" fill="#c7801f"/>
+ <!-- opratě -->
+ <path d="M80 40 Q130 50 205 40" stroke="#8a5a2b" stroke-width="2" fill="none"/>
+ <!-- jak -->
+ <g class="legs" fill="#2e211a"><rect x="168" y="56" width="7" height="20" rx="2"/><rect x="182" y="58" width="7" height="18" rx="2"/>
+ <rect x="208" y="56" width="7" height="20" rx="2"/><rect x="222" y="58" width="7" height="18" rx="2"/></g>
+ <path d="M160 40 q-12 2 -14 16 q4 -6 10 -8" fill="#3b2a20"/>
+ <ellipse cx="196" cy="44" rx="40" ry="20" fill="#3b2a20"/>
+ <ellipse cx="188" cy="30" rx="24" ry="10" fill="#3b2a20"/>
+ <path d="M158 50 l5 14 l5 -10 l5 12 l5 -11 l5 13 l5 -11 l5 12 l5 -10 l5 13 l5 -11 l5 12 l5 -10 l4 10 l2 -18 z" fill="#2e211a"/>
+ <circle cx="236" cy="40" r="13" fill="#3b2a20"/>
+ <path d="M230 30 q-6 -14 -16 -12 q8 2 10 14 z M242 30 q6 -14 16 -12 q-8 2 -10 14 z" fill="#efe6d4"/>
+ <circle cx="240" cy="38" r="2" fill="#fff"/><circle cx="240.5" cy="38" r="1" fill="#000"/>
+ <circle cx="248" cy="46" r="4.5" fill="#e0362c"><animate attributeName="opacity" values="1;.5;1" dur="1s" repeatCount="indefinite"/></circle>
+ <path d="M224 30 Q232 4 252 12 Q244 18 246 28 Z" fill="#d9473f"/><rect x="222" y="26" width="26" height="6" rx="3" fill="#fff"/><circle cx="253" cy="12" r="4" fill="#fff"/>
+</svg></div>
 <div class="wrap">
 <!-- XMAS: světýlka – po svátcích smazat -->
 <div class="xmas-lights" aria-hidden="true"><ul><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ul></div>
 
 <header>
+  <!-- XMAS: stromečky -->
+  <span class="tree l"><svg viewBox="0 0 78 110" aria-hidden="true">
+ <rect x="33" y="92" width="12" height="16" fill="#6b4a2f"/>
+ <polygon points="39,12 12,52 28,52 6,80 26,80 2,96 76,96 52,80 72,80 50,52 66,52" fill="#2f6b43"/>
+ <path d="M20 50 Q39 60 58 48 M14 78 Q39 90 66 76" stroke="#e8b83a" stroke-width="2" fill="none"/>
+ <circle class="orn" cx="30" cy="40" r="4" fill="#d9473f"/><circle class="orn" cx="48" cy="58" r="4" fill="#4f7ea0"/>
+ <circle class="orn" cx="24" cy="68" r="4" fill="#e8b83a"/><circle class="orn" cx="54" cy="84" r="4" fill="#d9473f"/>
+ <circle class="orn" cx="38" cy="74" r="3.5" fill="#fff"/><circle class="orn" cx="16" cy="88" r="3.5" fill="#4f7ea0"/>
+ <polygon class="topstar" points="39,1 42,8 50,9 44,14 46,22 39,18 32,22 34,14 28,9 36,8" fill="#e8b83a"/>
+</svg></span><span class="tree r"><svg viewBox="0 0 78 110" aria-hidden="true">
+ <rect x="33" y="92" width="12" height="16" fill="#6b4a2f"/>
+ <polygon points="39,12 12,52 28,52 6,80 26,80 2,96 76,96 52,80 72,80 50,52 66,52" fill="#2f6b43"/>
+ <path d="M20 50 Q39 60 58 48 M14 78 Q39 90 66 76" stroke="#e8b83a" stroke-width="2" fill="none"/>
+ <circle class="orn" cx="30" cy="40" r="4" fill="#d9473f"/><circle class="orn" cx="48" cy="58" r="4" fill="#4f7ea0"/>
+ <circle class="orn" cx="24" cy="68" r="4" fill="#e8b83a"/><circle class="orn" cx="54" cy="84" r="4" fill="#d9473f"/>
+ <circle class="orn" cx="38" cy="74" r="3.5" fill="#fff"/><circle class="orn" cx="16" cy="88" r="3.5" fill="#4f7ea0"/>
+ <polygon class="topstar" points="39,1 42,8 50,9 44,14 46,22 39,18 32,22 34,14 28,9 36,8" fill="#e8b83a"/>
+</svg></span>
   <p class="tib-title" lang="bo">ཕྱག་ཆེན་སྨོན་ལམ།</p>
-  <h1>Čhagčhen mönlam</h1>
+  <h1><span class="hatted">Č<svg class="hat" viewBox="0 0 40 34" aria-hidden="true"><path d="M4 28 Q14 2 34 6 Q26 14 30 26 Z" fill="#d9473f"/><rect x="1" y="25" width="32" height="8" rx="4" fill="#fff"/><circle cx="35" cy="7" r="5" fill="#fff"/></svg></span>hagčhen mönlam</h1>
   <p class="sub">Přání mahámudry 3. Karmapy Rangdžunga Dordžeho</p>
   <span class="group-tag">Studijní skupina · Nala</span>
 </header>
@@ -171,9 +264,10 @@
 
   <!-- UPRAVIT: příští setkání – dlaždice s datem (den, měsíc), den v týdnu, čas, místo -->
   <section class="card xmas-card">
-    <span class="xmas-star" aria-hidden="true">★</span><!-- XMAS -->
+    <span class="xmas-star" id="xstar" title="Klikni na mě!" aria-hidden="true">★</span><!-- XMAS -->
     <h3>Příští setkání</h3>
     <span class="xmas-badge">🎄 Vánoční speciál</span>
+    <p class="countdown" id="countdown"></p><!-- XMAS -->
     <div class="meet">
       <div class="cal"><span class="cal-m">prosinec</span><span class="cal-d">7</span></div>
       <div>
@@ -187,6 +281,7 @@
         <span><a class="btn ghost sm" href="https://us06web.zoom.us/j/88320280255?pwd=Xif4m03dXqRbzpkCVyolLArIsa41bn.1">Připojit se přes Zoom</a>
         <span class="small zoom-id">ID 883 2028 0255 · heslo 216988<br>odkaz je pořád stejný</span></span></div>
     </div>
+    <button class="snowbtn" id="snowbtn" type="button">❄ Víc sněhu!</button><!-- XMAS -->
     <!-- až bude anketa: <a class="btn ghost" href="RALLLY-ODKAZ">Hlasovat o dalším termínu</a> -->
   </section>
 </div>
@@ -376,5 +471,67 @@
 </footer>
 
 </div>
+<!-- XMAS: závěj se sněhulákem -->
+<svg class="drift" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true">
+ <path d="M0 60 Q100 30 220 55 T470 50 T720 58 T960 45 T1200 55 V110 H0 Z" fill="#fff" opacity=".95"/>
+</svg>
+<svg class="snowman" viewBox="0 0 120 130" aria-hidden="true" style="position:absolute;right:6%;bottom:44px;width:110px;z-index:2">
+ <line class="arm" x1="60" y1="58" x2="100" y2="40" stroke="#6b4a2f" stroke-width="3" stroke-linecap="round"/>
+ <line x1="40" y1="62" x2="10" y2="50" stroke="#6b4a2f" stroke-width="3" stroke-linecap="round"/>
+ <circle cx="50" cy="100" r="28" fill="#fff" stroke="#a9bccb" stroke-width="1.6"/><circle cx="50" cy="56" r="20" fill="#fff" stroke="#a9bccb" stroke-width="1.6"/>
+ <circle cx="50" cy="24" r="15" fill="#fff" stroke="#a9bccb" stroke-width="1.6"/>
+ <circle cx="45" cy="21" r="1.8" fill="#222"/><circle cx="55" cy="21" r="1.8" fill="#222"/>
+ <polygon points="50,25 64,28 50,29" fill="#e8892a"/>
+ <path d="M44 31 q6 4 12 0" stroke="#222" stroke-width="1.5" fill="none"/>
+ <rect x="38" y="2" width="24" height="10" fill="#7a2e2a"/><rect x="34" y="11" width="32" height="4" fill="#7a2e2a"/>
+ <g fill="#8a5a2b"><circle cx="38" cy="42" r="2.4"/><circle cx="42" cy="47" r="2.4"/><circle cx="46" cy="50" r="2.4"/><circle cx="50" cy="51" r="2.4"/><circle cx="54" cy="50" r="2.4"/><circle cx="58" cy="47" r="2.4"/><circle cx="62" cy="42" r="2.4"/></g>
+ <circle cx="50" cy="56" r="3" fill="#c7801f"/>
+ <circle cx="50" cy="90" r="2.5" fill="#222"/><circle cx="50" cy="102" r="2.5" fill="#222"/>
+</svg>
+<!-- XMAS: odpočet, víc sněhu, hvězda -->
+<script>
+(function(){
+  var start=new Date("2026-12-07T17:00:00+01:00"), end=new Date("2026-12-07T18:30:00+01:00");
+  var el=document.getElementById("countdown");
+  function upd(){
+    var now=new Date(), t;
+    if(now>end){ t="Díky za krásný speciál! 🎁"; }
+    else if(now>=start){ t="Právě teď probíhá! 🔔"; }
+    else{
+      var d0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+      var d1=new Date(start.getFullYear(),start.getMonth(),start.getDate());
+      var n=Math.round((d1-d0)/864e5);
+      if(n===0) t="Už dnes v 17:00! 🎉";
+      else if(n===1) t="Už zítra! ✨";
+      else t="Do speciálu zbývá <b>"+n+"</b> "+(n<5?"dny":"dní");
+    }
+    el.innerHTML=t;
+  }
+  upd(); setInterval(upd,60000);
+
+  var snow=document.querySelector(".snow"), extra=[], btn=document.getElementById("snowbtn");
+  btn.onclick=function(){
+    if(extra.length){ extra.forEach(function(f){f.remove()}); extra=[]; btn.textContent="❄ Víc sněhu!"; return; }
+    for(var i=0;i<90;i++){
+      var f=document.createElement("i"); f.textContent=Math.random()<.5?"❄":"❅";
+      f.style.cssText="left:"+(Math.random()*100)+"%;font-size:"+(10+Math.random()*16)+"px;animation-duration:"+(6+Math.random()*10)+"s;animation-delay:-"+(Math.random()*12)+"s;opacity:"+(.5+Math.random()*.5);
+      snow.appendChild(f); extra.push(f);
+    }
+    btn.textContent="☀ Dost sněhu!";
+  };
+
+  var star=document.getElementById("xstar"), bits=["★","❄","🎁","🔔","✨","🎄","🪷"];
+  star.onclick=function(e){
+    for(var i=0;i<28;i++){
+      var s=document.createElement("span"); s.className="burst"; s.textContent=bits[i%bits.length];
+      var a=Math.random()*6.283, d=80+Math.random()*160;
+      s.style.left=e.clientX+"px"; s.style.top=e.clientY+"px";
+      s.style.setProperty("--dx",Math.cos(a)*d+"px"); s.style.setProperty("--dy",Math.sin(a)*d+"px");
+      s.style.setProperty("--r",(Math.random()*720-360)+"deg");
+      document.body.appendChild(s); setTimeout(function(x){return function(){x.remove()}}(s),1400);
+    }
+  };
+})();
+</script>
 </body>
 </html>
