@@ -114,11 +114,42 @@
     background:var(--saffron-soft);color:var(--saffron);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.85rem}
   .qr{flex:none;border-radius:8px;background:#fff}
   @media (prefers-color-scheme: dark){.qr{filter:brightness(.72)}}
+  /* ===== VÁNOČNÍ VÝZDOBA – po svátcích smazat celý tenhle blok + značky XMAS v HTML ===== */
+  .xmas-lights{position:relative;height:34px;margin:0 -18px;overflow:hidden}
+  .xmas-lights::before{content:"";position:absolute;left:0;right:0;top:-22px;height:40px;border-radius:50%;
+    border-bottom:2px solid #3d5a40}
+  .xmas-lights ul{list-style:none;margin:0;padding:0 10px;display:flex;justify-content:space-between}
+  .xmas-lights li{width:10px;height:15px;border-radius:50%;margin-top:14px;position:relative;
+    animation:blink 2.4s ease-in-out infinite}
+  .xmas-lights li::before{content:"";position:absolute;top:-4px;left:2px;width:6px;height:5px;background:#3d5a40;border-radius:2px}
+  .xmas-lights li:nth-child(4n+1){background:#d9473f;--g:#d9473f}
+  .xmas-lights li:nth-child(4n+2){background:#e8b83a;--g:#e8b83a;animation-delay:.6s}
+  .xmas-lights li:nth-child(4n+3){background:#4f9a62;--g:#4f9a62;animation-delay:1.2s}
+  .xmas-lights li:nth-child(4n+4){background:#4f7ea0;--g:#4f7ea0;animation-delay:1.8s}
+  .xmas-lights li:nth-child(odd){margin-top:18px}
+  @keyframes blink{0%,100%{opacity:1;box-shadow:0 0 10px 2px var(--g)}50%{opacity:.35;box-shadow:none}}
+  .snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .snow i{position:absolute;top:-20px;color:#b9c9d6;font-style:normal;user-select:none;animation:fall linear infinite}
+  @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+  .wrap{position:relative;z-index:1}
+  .xmas-card{position:relative;border:2px solid #b5413a;background:linear-gradient(160deg,var(--card) 60%,rgba(79,154,98,.10))}
+  .xmas-card .cal{border-color:#b5413a}
+  .xmas-card .cal-m{background:#b5413a}
+  .xmas-badge{display:inline-block;background:#b5413a;color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.07em;
+    text-transform:uppercase;padding:3px 10px;border-radius:99px;margin:0 0 8px}
+  .xmas-star{position:absolute;top:10px;right:14px;font-size:1.6rem;line-height:1;color:#e8b83a;
+    filter:drop-shadow(0 0 6px rgba(232,184,58,.6))}
+  @media (prefers-reduced-motion: reduce){.snow{display:none}.xmas-lights li{animation:none}}
+  /* ===== konec vánoční výzdoby ===== */
   footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted);text-align:center}
 </style>
 </head>
 <body>
+<!-- XMAS: sníh – po svátcích smazat -->
+<div class="snow" aria-hidden="true"><i style="left:42%;font-size:12px;animation-duration:18s;animation-delay:-20s;opacity:0.4">❄</i><i style="left:10%;font-size:18px;animation-duration:13s;animation-delay:-11s;opacity:0.7">❄</i><i style="left:8%;font-size:18px;animation-duration:15s;animation-delay:-1s;opacity:0.4">❄</i><i style="left:56%;font-size:16px;animation-duration:13s;animation-delay:-7s;opacity:0.4">❄</i><i style="left:71%;font-size:16px;animation-duration:12s;animation-delay:-18s;opacity:0.4">❄</i><i style="left:29%;font-size:18px;animation-duration:12s;animation-delay:-18s;opacity:0.7">❄</i><i style="left:51%;font-size:10px;animation-duration:15s;animation-delay:-1s;opacity:0.7">❄</i><i style="left:18%;font-size:14px;animation-duration:18s;animation-delay:-4s;opacity:0.7">❄</i><i style="left:16%;font-size:18px;animation-duration:16s;animation-delay:-17s;opacity:0.7">❄</i><i style="left:24%;font-size:10px;animation-duration:21s;animation-delay:-18s;opacity:0.7">❄</i><i style="left:25%;font-size:14px;animation-duration:13s;animation-delay:-17s;opacity:0.7">❄</i><i style="left:9%;font-size:18px;animation-duration:12s;animation-delay:-19s;opacity:0.4">❄</i><i style="left:64%;font-size:18px;animation-duration:18s;animation-delay:-24s;opacity:0.55">❄</i><i style="left:60%;font-size:18px;animation-duration:26s;animation-delay:-14s;opacity:0.55">❄</i><i style="left:39%;font-size:12px;animation-duration:24s;animation-delay:-5s;opacity:0.7">❄</i><i style="left:32%;font-size:10px;animation-duration:21s;animation-delay:-9s;opacity:0.7">❄</i><i style="left:64%;font-size:14px;animation-duration:23s;animation-delay:-14s;opacity:0.55">❄</i><i style="left:78%;font-size:10px;animation-duration:13s;animation-delay:-16s;opacity:0.55">❄</i></div>
 <div class="wrap">
+<!-- XMAS: světýlka – po svátcích smazat -->
+<div class="xmas-lights" aria-hidden="true"><ul><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ul></div>
 
 <header>
   <p class="tib-title" lang="bo">ཕྱག་ཆེན་སྨོན་ལམ།</p>
@@ -130,22 +161,24 @@
 <div class="grid two">
   <!-- UPRAVIT: co právě probíráme -->
   <section class="card now">
-    <h3>Teď probíráme</h3>
+    <h3>Naposledy jsme dokončili</h3>
     <p class="big">Verš 5 · trojí moudrost</p>
     <p lang="bo" style="font-family:var(--tib);font-size:1.25rem;line-height:1.7;margin:4px 0">ལུང་རིགས་ཐོས་པས་མི་ཤེས་སྒྲིབ་ལས་གྲོལ།<br>མན་ངག་བསམ་པས་ཐེ་ཚོམ་མུན་ནག་བཅོམ།<br>སྒོམ་བྱུང་འོད་ཀྱིས་གནས་ལུགས་ཇི་བཞིན་གསལ།<br>ཤེས་རབ་གསུམ་གྱི་སྣང་བ་རྒྱས་པར་ཤོག</p>
     <p>Ať naslouchání učením a jejich logickým závěrům strhne závoj nevědomosti,<br>ať přemýšlení o pokynech zažene černou temnotu pochybností,<br>ať světlo meditace jasně ukáže, jak věci skutečně jsou –<br>ať záře trojí moudrosti neustále sílí!</p>
-    <div class="progress" aria-hidden="true"><span style="width:16%"></span></div>
-    <p class="small">verš 5 z 25</p>
+    <div class="progress" aria-hidden="true"><span style="width:20%"></span></div>
+    <p class="small">hotovo 5 veršů z 25</p>
   </section>
 
   <!-- UPRAVIT: příští setkání – dlaždice s datem (den, měsíc), den v týdnu, čas, místo -->
-  <section class="card">
+  <section class="card xmas-card">
+    <span class="xmas-star" aria-hidden="true">★</span><!-- XMAS -->
     <h3>Příští setkání</h3>
+    <span class="xmas-badge">🎄 Vánoční speciál</span>
     <div class="meet">
-      <div class="cal"><span class="cal-m">listopad</span><span class="cal-d">30</span></div>
+      <div class="cal"><span class="cal-m">prosinec</span><span class="cal-d">7</span></div>
       <div>
         <p class="big" style="margin:0">pondělí</p>
-        <p class="meet-time">18:00–20:00</p>
+        <p class="meet-time">17:00–18:30</p>
       </div>
     </div>
     <div class="where">
@@ -162,8 +195,7 @@
 <section class="card" style="margin-top:14px">
   <h3>Na příště</h3>
   <ul class="clean">
-    <li>Opakovat nazpaměť verše 1–4 – budeme se k nim ještě vracet.</li>
-    <li>Připravit si přepis a výslovnost 5. verše.</li>
+    <li>Opakovat nazpaměť verše 1–5 – budeme se k nim ještě vracet.</li>
   </ul>
 </section>
 
@@ -208,17 +240,18 @@
   </details>
 
   <details class="fdir" open>
-    <summary><span class="fnum">4</span>Nahrávky z hodin<span class="cnt">1 hodina</span></summary>
+    <summary><span class="fnum">4</span>Nahrávky z hodin<span class="cnt">2 hodiny</span></summary>
     <ul class="files">
-      <li><span class="fname">26. 11. 2026 <span class="new">nové</span><span class="fdesc">verš 4, řádky 2–4</span></span><span class="tags"><span class="fmt">video MP4</span><span class="fmt">zvuk M4A</span></span></li>
+      <li><span class="fname">30. 11. 2026 <span class="new">nové</span><span class="fdesc">verš 5</span></span><span class="tags"><span class="fmt">video MP4</span><span class="fmt">zvuk M4A</span></span></li>
+      <li><span class="fname">26. 11. 2026<span class="fdesc">verš 4, řádky 2–4</span></span><span class="tags"><span class="fmt">video MP4</span><span class="fmt">zvuk M4A</span></span></li>
     </ul>
   </details>
 
-  <details class="fdir" open>
+  <details class="fdir">
     <summary><span class="fnum">5</span>Verš 5<span class="cnt">1 přehled</span></summary>
     <p class="fsub">K výkladu</p>
     <ul class="files">
-      <li><span class="fname">Učení a úvahy <span class="new">nové</span><span class="fdesc">co je lung a rik, slovíčka</span></span><span class="tags"><span class="fmt">PDF</span><span class="fmt">A4</span></span></li>
+      <li><span class="fname">Učení a úvahy <span class="fdesc">co je lung a rik, slovíčka</span></span><span class="tags"><span class="fmt">PDF</span><span class="fmt">A4</span></span></li>
     </ul>
   </details>
 
@@ -235,7 +268,7 @@
     <span class="v done" style="--c:var(--s-gen)">2</span>
     <span class="v done" style="--c:var(--s-opora)">3</span>
     <span class="v done" style="--c:var(--s-opora)">4</span>
-    <span class="v now"  style="--c:var(--s-moud)">5</span>
+    <span class="v done" style="--c:var(--s-moud)">5</span>
     <span class="v" style="--c:var(--s-cesta)">6</span>
     <span class="v" style="--c:var(--s-pohled)">7</span>
     <span class="v" style="--c:var(--s-pohled)">8</span>
@@ -277,14 +310,14 @@
       <summary><span class="dot"></span>Obecná aspirace<span class="rng">2</span></summary>
       <ol start="2"><li>Ať se proudy ctnosti vlijí do oceánu čtyř kájí buddhy.</li></ol>
     </details>
-    <details style="--c:var(--s-opora)" open>
+    <details style="--c:var(--s-opora)">
       <summary><span class="dot"></span>Specifická aspirace · I · Opora cesty<span class="rng">3–4</span></summary>
       <ol start="3">
         <li>Společná opora: ve všech životech štěstí a dobro.</li>
         <li>Zvláštní opora: vzácné svobody a podmínky, důvěra, píle a moudrost, duchovní přítel a jeho esenciální pokyny.</li>
       </ol>
     </details>
-    <details style="--c:var(--s-moud)">
+    <details style="--c:var(--s-moud)" open>
       <summary><span class="dot"></span>II · Moudrost<span class="rng">5</span></summary>
       <ol start="5"><li>Trojí moudrost: naslouchání, přemýšlení, meditace.</li></ol>
     </details>
@@ -339,7 +372,7 @@
 
 <footer>
   <!-- UPRAVIT: datum měnit při každé úpravě stránky -->
-  Mirek · aktualizováno 30. 11. 2026
+  Mirek · aktualizováno 1. 12. 2026
 </footer>
 
 </div>
